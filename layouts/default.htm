@@ -1,0 +1,24 @@
+description = "Layout principal de Zima Arena"
+==
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  {% partial 'site/meta' %}
+</head>
+<body>
+
+  {% partial 'site/nav' %}
+
+  <main id="z-main">
+    {% page %}
+  </main>
+
+  {% partial 'site/footer' %}
+
+  {% partial 'site/cart-drawer' %}
+
+  <script src="{{ 'assets/js/zima.js'|theme }}"></script>
+  {% scripts %}
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{# ── Cart overlay ── #}
+<div id="z-cart-overlay" class="z-overlay" style="display:none" data-cart-close></div>
+
+{# ── Cart drawer ── #}
+<div id="z-cart-drawer" style="
+  position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;
+  background:var(--z-bg);z-index:95;display:flex;flex-direction:column;
+  box-shadow:-24px 0 60px -30px rgba(28,43,42,.5);
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)">
+
+  {# Header #}
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--z-border);flex-shrink:0">
+    <div style="font-family:var(--z-font-serif);font-size:22px;font-weight:600">Tu carrito</div>
+    <button data-cart-close aria-label="Cerrar carrito"
+      style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--z-border-lt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--z-text-muted)">
+      ✕
+    </button>
+  </div>
+
+  {# Items #}
+  <div id="z-cart-items" style="flex:1;overflow-y:auto;padding:18px 24px">
+    {# Estado vacío (inicial — se reemplaza vía AJAX) #}
+    <div id="z-cart-empty" style="text-align:center;padding:60px 10px;color:var(--z-text-dim)">
+      <div style="font-size:38px;margin-bottom:12px">🌴</div>
+      <div style="font-size:14.5px">Tu carrito está vacío</div>
+    </div>
+  </div>
+
+  {# Footer con total y acciones #}
+  <div style="flex-shrink:0;padding:20px 24px;border-top:1px solid var(--z-border);background:#fff">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+      <span style="font-weight:600;color:var(--z-text-muted)">Total</span>
+      <span id="z-cart-total" style="font-family:var(--z-font-serif);font-size:22px;font-weight:600">$0.00</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a href="/carrito" class="z-btn z-btn-teal" style="width:100%;border-radius:11px;padding:13px;font-size:14.5px;text-align:center">
+        Ver carrito completo
+      </a>
+      <a href="/checkout" class="z-btn z-btn-primary" style="width:100%;border-radius:11px;padding:13px;font-size:15px;text-align:center">
+        Ir a pagar
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  #z-cart-overlay.is-visible { display: block !important; }
+  #z-cart-drawer.is-open     { transform: translateX(0) !important; }
+</style>

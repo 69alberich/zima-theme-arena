@@ -1,0 +1,61 @@
+<footer style="background:var(--z-text);color:#cfe0dd;margin-top:100px">
+  <div class="z-wrap" style="padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px">
+
+    <!-- Marca -->
+    <div>
+      <div style="font-family:var(--z-font-serif);font-size:26px;font-weight:600;color:#f6f1e9;margin-bottom:12px">Zima</div>
+      <p style="font-size:14px;line-height:1.65;color:#9ab8b5;max-width:260px">
+        Hoteles, embarcaciones y experiencias en el Caribe venezolano — todo en una sola reserva.
+      </p>
+    </div>
+
+    <!-- Explorar -->
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f6f1e9;margin-bottom:16px">Explorar</div>
+      <nav style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+        <a href="/hoteles"      style="color:#9ab8b5">Hoteles y Posadas</a>
+        <a href="/nautica"      style="color:#9ab8b5">Náutica</a>
+        <a href="/experiencias" style="color:#9ab8b5">Experiencias</a>
+        <a href="/blog"         style="color:#9ab8b5">Blog</a>
+      </nav>
+    </div>
+
+    <!-- Destinos -->
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f6f1e9;margin-bottom:16px">Destinos</div>
+      <nav style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+        <a href="#" style="color:#9ab8b5">Los Roques</a>
+        <a href="#" style="color:#9ab8b5">Morrocoy</a>
+        <a href="#" style="color:#9ab8b5">Choroní</a>
+        <a href="#" style="color:#9ab8b5">Mochima</a>
+      </nav>
+    </div>
+
+    <!-- Soporte -->
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f6f1e9;margin-bottom:16px">Soporte</div>
+      <nav style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+        <a href="/contacto"    style="color:#9ab8b5">Contacto</a>
+        <a href="/mis-ordenes" style="color:#9ab8b5">Mis reservas</a>
+        <a href="#"            style="color:#9ab8b5">Política de cancelación</a>
+        <a href="#"            style="color:#9ab8b5">Términos y condiciones</a>
+      </nav>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(255,255,255,.08)">
+    <div class="z-wrap" style="padding-top:20px;padding-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span style="font-size:13px;color:#9ab8b5">© {{ 'now'|date('Y') }} Zima. Todos los derechos reservados.</span>
+      <span style="font-size:13px;color:#9ab8b5">Hecho con ♥ en Venezuela</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @media (max-width: 860px) {
+    footer > .z-wrap:first-child { grid-template-columns: 1fr 1fr !important; }
+  }
+  @media (max-width: 480px) {
+    footer > .z-wrap:first-child { grid-template-columns: 1fr !important; }
+  }
+</style>
