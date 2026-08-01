@@ -66,6 +66,9 @@
     <div class="zpd-card-no-dates">
       <span class="zpd-card-no-dates-icon">📅</span>
       <span>Elige las fechas de tu estadía para ver los precios.</span>
+      <button type="button" class="z-btn z-btn-teal z-btn--sm zpd-card-no-dates-btn" onclick="zpdOpenModal()">
+        Seleccionar fechas
+      </button>
     </div>
   {% endif %}
 
@@ -110,6 +113,7 @@
       Quedan <strong>{{ offer.availability }}</strong> lugar{{ offer.availability != 1 ? 'es' : '' }}
     </div>
   {% endif %}
+
 
 </div>
 

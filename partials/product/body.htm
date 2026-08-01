@@ -214,10 +214,15 @@
     </p>
 
     <div class="zpd-offers">
-      {% set offersToShow = (p.all_occupancies is defined and p.all_occupancies) ? [selectedOffer] : offers %}
-      {% for offer in offersToShow %}
+      {% for offer in offers %}
 
         {% set isSelected = selectedOffer and selectedOffer.offerId == offer.offerId %}
+        {% set media = offerMedia[offer.offerId] ?? null %}
+        {% set offerSlides = [] %}
+        {% if media %}
+          {% if media.preview_image %}{% set offerSlides = offerSlides|merge([media.preview_image]) %}{% endif %}
+          {% for img in media.gallery|slice(0, 5) %}{% set offerSlides = offerSlides|merge([img]) %}{% endfor %}
+        {% endif %}
 
         <div class="zpd-offer-card {% if isSelected %}zpd-offer-card--selected{% endif %} {% if loop.first and not isSelected %}zpd-offer-card--featured{% endif %}">
 
@@ -227,6 +232,22 @@
             <div class="zpd-offer-badge zpd-offer-badge--selected">✓ Seleccionada</div>
           {% endif %}
 
+          {# ── Galería de la tarifa ── #}
+          {% if offerSlides|length > 0 %}
+            {% set gid = 'og-' ~ offer.offerId %}
+            <div class="zpd-offer-gallery" id="{{ gid }}">
+              {% for img in offerSlides %}
+                <button type="button"
+                        class="zpd-offer-gal-thumb"
+                        data-lightbox-src="{{ img.path }}"
+                        data-lightbox-group="{{ gid }}"
+                        onclick="zpdLightbox('{{ img.path }}', '{{ gid }}', {{ loop.index0 }})">
+                  <img src="{{ img.getThumb(240, 160, {mode:'crop'}) }}" alt="">
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+
           {% set priceGroups = offer.groupedPrices %}
           {% set firstGroupKey = priceGroups|keys|first %}
           {% set firstGroup    = priceGroups[firstGroupKey] %}
@@ -234,6 +255,9 @@
           <div class="zpd-offer-body">
             <div class="zpd-offer-info">
               <div class="zpd-offer-name">{{ offer.offerName }}</div>
+              {% if media and media.preview_text %}
+                <p class="zpd-offer-preview-text">{{ media.preview_text }}</p>
+              {% endif %}
 
               {# Selector de tarifa cuando hay múltiples price types #}
               {% if priceGroups|length > 1 %}
@@ -346,3 +370,55 @@
     <p class="zpd-offers-nodates-title">Las reseñas estarán disponibles próximamente.</p>
   </div>
 </section>
+
+{# ══ Lightbox modal ══ #}
+<div id="zpd-lightbox" class="zpd-lb" style="display:none" onclick="if(event.target===this)zpdLbClose()">
+  <button class="zpd-lb-close" onclick="zpdLbClose()">✕</button>
+  <button class="zpd-lb-prev" onclick="zpdLbNav(-1)">&#8249;</button>
+  <button class="zpd-lb-next" onclick="zpdLbNav(1)">&#8250;</button>
+  <div class="zpd-lb-inner">
+    <img id="zpd-lb-img" src="" alt="">
+  </div>
+  <div class="zpd-lb-dots" id="zpd-lb-dots"></div>
+</div>
+
+<script>
+(function () {
+  var _group = [], _idx = 0;
+
+  window.zpdLightbox = function (src, groupId, idx) {
+    var thumbs = document.querySelectorAll('[data-lightbox-group="' + groupId + '"]');
+    _group = Array.from(thumbs).map(function (b) { return b.getAttribute('data-lightbox-src'); });
+    _idx   = idx;
+    _render();
+    document.getElementById('zpd-lightbox').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.zpdLbClose = function () {
+    document.getElementById('zpd-lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.zpdLbNav = function (dir) {
+    _idx = (_idx + dir + _group.length) % _group.length;
+    _render();
+  };
+
+  function _render() {
+    document.getElementById('zpd-lb-img').src = _group[_idx];
+    var dots = document.getElementById('zpd-lb-dots');
+    if (_group.length <= 1) { dots.innerHTML = ''; return; }
+    dots.innerHTML = _group.map(function (_, i) {
+      return '<span class="zpd-lb-dot' + (i === _idx ? ' zpd-lb-dot--on' : '') + '" onclick="zpdLbNav(' + (i - _idx) + ')"></span>';
+    }).join('');
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (document.getElementById('zpd-lightbox').style.display === 'none') return;
+    if (e.key === 'ArrowRight') zpdLbNav(1);
+    if (e.key === 'ArrowLeft')  zpdLbNav(-1);
+    if (e.key === 'Escape')     zpdLbClose();
+  });
+})();
+</script>
