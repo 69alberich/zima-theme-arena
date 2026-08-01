@@ -21,6 +21,19 @@
     document.body.style.overflow = '';
   }
 
+  function openCart()  {
+    if (!drawer) return;
+    drawer.classList.add('is-open');
+    overlay.classList.add('is-visible');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-visible');
+    document.body.style.overflow = '';
+  }
+
   openBtns.forEach(b => b.addEventListener('click', openCart));
   closeBtns.forEach(b => b.addEventListener('click', closeCart));
   if (overlay) overlay.addEventListener('click', closeCart);
@@ -67,3 +80,70 @@
     });
   });
 })();
+
+// ── Price-type radio selector ────────────────────────────────────────────────
+document.querySelectorAll('.zpd-price-type-tabs input[type="radio"]').forEach(function(radio) {
+  radio.addEventListener('change', function() {
+    var offerId    = this.dataset.offer;
+    var typeId     = this.value;
+    var lowest     = this.dataset.lowest;
+
+    // Mostrar sólo el grupo seleccionado
+    document.querySelectorAll('.zpd-price-group[data-offer="' + offerId + '"]').forEach(function(ul) {
+      ul.style.display = String(ul.dataset.typeId) === typeId ? '' : 'none';
+    });
+
+    // Actualizar label activo
+    document.querySelectorAll('.zpd-price-type-tab').forEach(function(lbl) {
+      var inp = lbl.querySelector('input');
+      if (inp && inp.dataset.offer === offerId) {
+        lbl.classList.toggle('is-active', inp.value === typeId);
+      }
+    });
+
+    // Actualizar precio "desde"
+    var priceEl = document.querySelector('.zpd-offer-price-val[data-offer="' + offerId + '"]');
+    if (priceEl) priceEl.textContent = '$' + lowest;
+
+    // Actualizar data-request-data del botón añadir al carrito
+    var btn = document.querySelector('.zpd-add-btn[data-offer="' + offerId + '"]');
+    if (btn) {
+      var df = btn.dataset.dateFrom;
+      var dt = btn.dataset.dateTo;
+      var a  = btn.dataset.adults;
+      var c  = btn.dataset.children;
+      btn.setAttribute('data-request-data',
+        'offer_id: ' + offerId +
+        ', date_from: \'' + df + '\'' +
+        ', date_to: \'' + dt + '\'' +
+        ', adults: ' + a +
+        ', children: ' + c +
+        ', price_type_id: \'' + typeId + '\''
+      );
+    }
+  });
+});
+
+// ── Cart helpers (globales) ──────────────────────────────────────────────────
+function zCartUpdateBadge(count) {
+  var badge = document.getElementById('z-cart-count');
+  if (!badge) return;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? '' : 'none';
+  badge.classList.remove('pop');
+  void badge.offsetWidth; // reflow para reiniciar animación
+  badge.classList.add('pop');
+}
+
+function zCartOnAdd(data) {
+  if (data.cartCount !== undefined) zCartUpdateBadge(data.cartCount);
+  var btn = document.getElementById('z-cart-load-btn');
+  if (btn) btn.click();
+}
+
+function zCartOnUpdate(data) {
+  var count = data.cartCount;
+  if (count !== undefined) {
+    zCartUpdateBadge(count);
+  }
+}
