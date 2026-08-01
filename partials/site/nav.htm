@@ -1,27 +1,23 @@
-<nav id="z-nav" style="position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--z-border)">
-  <div class="z-wrap" style="padding-top:16px;padding-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+<nav id="z-nav" class="z-nav">
+  <div class="z-wrap z-nav-inner">
 
     <!-- Logo -->
-    <a href="{{ 'index'|page }}" style="font-family:var(--z-font-serif);font-size:25px;font-weight:600;letter-spacing:-.5px;color:var(--z-text);text-decoration:none">
-      Zima
-    </a>
+    <a href="{{ 'index'|page }}" class="z-nav-logo">Zima</a>
 
     <!-- Links principales (desktop) -->
-    <div id="z-nav-links" style="display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--z-text-md)">
-      <a href="/hoteles"      style="color:inherit">Hoteles y Posadas</a>
-      <a href="/nautica"      style="color:inherit">Náutica</a>
-      <a href="/experiencias" style="color:inherit">Experiencias</a>
-      <a href="/blog"         style="color:inherit">Blog</a>
-      <a href="/contacto"     style="color:inherit">Contacto</a>
+    <div id="z-nav-links" class="z-nav-links">
+      <a href="/hoteles"      class="z-nav-link">Hoteles y Posadas</a>
+      <a href="/nautica"      class="z-nav-link">Náutica</a>
+      <a href="/experiencias" class="z-nav-link">Experiencias</a>
+      <a href="/blog"         class="z-nav-link">Blog</a>
+      <a href="/contacto"     class="z-nav-link">Contacto</a>
     </div>
 
     <!-- Acciones (carrito + sesión) -->
-    <div style="display:flex;align-items:center;gap:14px">
+    <div class="z-nav-actions">
 
       <!-- Botón carrito -->
-      <button data-cart-open
-        aria-label="Abrir carrito"
-        style="position:relative;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--z-border-lt);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <button class="z-cart-btn" data-cart-open aria-label="Abrir carrito">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--z-text)" stroke-width="2">
           <path d="M6 7h15l-1.5 9h-12z"/>
           <circle cx="9"  cy="20" r="1.3" fill="var(--z-text)"/>
@@ -29,10 +25,7 @@
           <path d="M6 7L4.5 3H2"/>
         </svg>
         {# Badge de items — se actualiza vía AJAX #}
-        <span id="z-cart-count"
-          style="display:none;position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--z-orange);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center">
-          0
-        </span>
+        <span id="z-cart-count" class="z-cart-count" {% if not cartCount or cartCount == 0 %}style="display:none"{% endif %}>{{ cartCount ?? 0 }}</span>
       </button>
 
       <!-- Iniciar sesión -->
@@ -40,9 +33,9 @@
 
       <!-- Hamburguesa mobile -->
       <button id="z-nav-toggle"
+        class="z-nav-toggle"
         aria-label="Menú"
-        aria-expanded="false"
-        style="display:none;width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--z-border-lt);align-items:center;justify-content:center;cursor:pointer">
+        aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--z-text)" stroke-width="2">
           <line x1="3" y1="6"  x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,21 +46,13 @@
   </div>
 
   <!-- Nav mobile (oculto por defecto) -->
-  <div id="z-mobile-nav" style="display:none">
-    <div style="padding:12px 20px 20px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--z-border)">
-      <a href="/hoteles"      style="padding:10px 4px;font-weight:500;color:var(--z-text-md);border-bottom:1px solid var(--z-border-lt)">Hoteles y Posadas</a>
-      <a href="/nautica"      style="padding:10px 4px;font-weight:500;color:var(--z-text-md);border-bottom:1px solid var(--z-border-lt)">Náutica</a>
-      <a href="/experiencias" style="padding:10px 4px;font-weight:500;color:var(--z-text-md);border-bottom:1px solid var(--z-border-lt)">Experiencias</a>
-      <a href="/blog"         style="padding:10px 4px;font-weight:500;color:var(--z-text-md);border-bottom:1px solid var(--z-border-lt)">Blog</a>
-      <a href="/contacto"     style="padding:10px 4px;font-weight:500;color:var(--z-text-md)">Contacto</a>
+  <div id="z-mobile-nav" class="z-mobile-nav">
+    <div class="z-mobile-nav-inner">
+      <a href="/hoteles"      class="z-mobile-nav-link">Hoteles y Posadas</a>
+      <a href="/nautica"      class="z-mobile-nav-link">Náutica</a>
+      <a href="/experiencias" class="z-mobile-nav-link">Experiencias</a>
+      <a href="/blog"         class="z-mobile-nav-link">Blog</a>
+      <a href="/contacto"     class="z-mobile-nav-link">Contacto</a>
     </div>
   </div>
 </nav>
-
-<style>
-  @media (max-width: 860px) {
-    #z-nav-links     { display: none !important; }
-    #z-nav-toggle    { display: flex !important; }
-    #z-mobile-nav.is-open { display: block !important; }
-  }
-</style>
